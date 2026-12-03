@@ -11,14 +11,14 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat 'mvn clean verify'
+                sh 'mvn clean verify'
             }
         }
 
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    bat 'mvn sonar:sonar'
+                    sh 'mvn sonar:sonar'
                 }
             }
         }
